@@ -12,9 +12,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
-        config.enableSimpleBroker("/topic");
+        config.enableSimpleBroker("/topic", "/queue");
         config.setApplicationDestinationPrefixes("/app");
-        System.out.println("✅ Message broker configured: /topic, /app");
+        config.setUserDestinationPrefix("/user");
+        System.out.println("✅ Message broker configured: /topic, /queue, /app, /user");
     }
 
     @Override

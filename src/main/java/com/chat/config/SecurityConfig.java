@@ -23,8 +23,13 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authz -> authz
-                        .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/images/**",
-                                "/ws/**", "/ws-chat/**", "/h2-console/**", "/api/auth/**").permitAll()
+                        // Public endpoints
+                        .requestMatchers(
+                                "/", "/index.html", "/css/**", "/js/**", "/images/**",
+                                "/ws/**", "/ws-chat/**", "/h2-console/**",
+                                "/api/auth/**", "/api/test/**", "/api/chat/**"  // Added chat endpoints
+                        ).permitAll()
+                        // All other endpoints require authentication
                         .anyRequest().authenticated()
                 )
                 .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin())); // For H2 console

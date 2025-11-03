@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SecureChat • Login</title>
+    <title>SecureChat • Multi-Mode Chat</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -32,6 +32,7 @@
             justify-content: center;
         }
 
+        /* Auth Screen Styles */
         .auth-container {
             background: white;
             border-radius: 20px;
@@ -165,49 +166,226 @@
         .strength-medium { color: var(--warning-color); }
         .strength-strong { color: var(--success-color); }
 
-        /* Chat screen styles (same as before) */
-        .chat-screen {
-            display: none;
-            height: 100vh;
-            flex-direction: column;
-            background: var(--bg-light);
-        }
-
-        .chat-header {
+        /* Chat App Styles */
+        .chat-app-container {
+            width: 95%;
+            height: 95vh;
             background: white;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: none; /* Hidden by default */
+            flex-direction: row;
         }
 
-        .logo {
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
             display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1.25rem;
-            color: var(--primary-color);
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .chat-mode-selector {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .mode-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .mode-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .mode-btn:hover:not(.active) {
+            border-color: var(--primary-color);
+        }
+
+        .users-list {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .users-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-item:hover {
+            background: #e2e8f0;
+        }
+
+        .user-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .user-avatar-small {
+            width: 32px;
+            height: 32px;
+            background: #94a3b8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .user-item.active .user-avatar-small {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .user-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success-color);
+        }
+
+        .random-chat-section {
+            padding: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn-random {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, var(--warning-color), #f97316);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-random:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-random.leaving {
+            background: var(--danger-color);
+        }
+
+        /* Main Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-info h3 {
+            margin: 0;
+            font-size: 1.25rem;
+            color: #1e293b;
+        }
+
+        .chat-info p {
+            margin: 0;
+            color: #64748b;
+            font-size: 0.9rem;
         }
 
         .chat-messages {
             flex: 1;
             padding: 1.5rem;
             overflow-y: auto;
-            background: var(--bg-light);
+            background: #f8fafc;
         }
 
         .message {
             margin-bottom: 1rem;
             display: flex;
+            animation: messageSlide 0.3s ease-out;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .message.own {
@@ -222,32 +400,91 @@
             max-width: 70%;
             padding: 0.75rem 1rem;
             border-radius: 16px;
-            background: white;
-            border: 1px solid #e5e7eb;
+            position: relative;
+            word-wrap: break-word;
         }
 
         .message.own .message-bubble {
             background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
             color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.other .message-bubble {
+            background: white;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-sender {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+            opacity: 0.9;
+        }
+
+        .message-content {
+            line-height: 1.4;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            opacity: 0.7;
+            margin-top: 0.25rem;
+            text-align: right;
+        }
+
+        .system-message {
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .system-bubble {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: white;
+            color: #64748b;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            border: 1px solid #e2e8f0;
         }
 
         .chat-input-container {
             background: white;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid #e2e8f0;
             padding: 1rem 1.5rem;
         }
 
         .input-group {
             display: flex;
             gap: 0.75rem;
+            align-items: flex-end;
         }
 
         .message-input {
             flex: 1;
             padding: 0.75rem 1rem;
-            border: 2px solid #e5e7eb;
+            border: 2px solid #e2e8f0;
             border-radius: 12px;
+            background: white;
+            color: #1e293b;
+            font-size: 1rem;
             resize: none;
+            max-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .message-input:disabled {
+            background: #f8fafc;
+            color: #94a3b8;
+            cursor: not-allowed;
         }
 
         .send-button {
@@ -257,22 +494,94 @@
             padding: 0.75rem;
             border-radius: 12px;
             cursor: pointer;
+            transition: all 0.3s ease;
             width: 48px;
             height: 48px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+
+        .send-button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+        }
+
+        /* Status Toast */
+        .status-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 500;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            max-width: 300px;
+        }
+
+        .toast-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .toast-error {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .toast-info {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body>
-<!-- Login/Register Screen -->
+<!-- Status Toast -->
+<div id="statusToast" class="status-toast">
+    <i class="fas fa-info-circle"></i>
+    <span id="toastMessage">Message</span>
+</div>
+
+<!-- Auth Screen -->
 <div id="authScreen" class="auth-container">
     <div class="auth-header">
         <div class="auth-logo">
-            <i class="fas fa-lock"></i>
+            <i class="fas fa-comments"></i>
         </div>
-        <h1 class="auth-title" id="authTitle">Welcome Back</h1>
+        <h1 class="auth-title" id="authTitle">Welcome to SecureChat</h1>
         <p class="auth-subtitle" id="authSubtitle">Sign in to your account</p>
     </div>
 
@@ -283,11 +592,11 @@
         <form id="loginForm">
             <div class="form-group">
                 <label class="form-label">Username</label>
-                <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username" required>
+                <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username" required value="testuser">
             </div>
             <div class="form-group">
                 <label class="form-label">Password</label>
-                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required value="password123">
             </div>
             <button type="submit" class="btn-primary" id="loginButton">
                 <span class="button-text">Sign In</span>
@@ -335,34 +644,86 @@
     </div>
 </div>
 
-<!-- Chat Screen -->
-<div id="chatScreen" class="chat-screen">
-    <div class="chat-header">
-        <div class="logo">
-            <i class="fas fa-comments"></i>
-            <span>SecureChat</span>
+<!-- Main Chat App -->
+<div id="chatApp" class="chat-app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <div style="font-weight: 600;" id="sidebarUsername">User</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">Online</div>
+                </div>
+            </div>
         </div>
-        <div class="user-info">
-            <span>Welcome, <strong id="currentUser">User</strong></span>
-            <button onclick="logout()" class="btn btn-sm btn-outline-danger">
-                <i class="fas fa-sign-out-alt"></i> Logout
+
+        <div class="chat-mode-selector">
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="public">Public</button>
+                <button class="mode-btn" data-mode="private">1-to-1</button>
+                <button class="mode-btn" data-mode="random">Random</button>
+            </div>
+        </div>
+
+        <!-- Online Users (for 1-to-1) -->
+        <div class="users-list" id="usersList">
+            <div class="users-section" id="onlineUsersSection">
+                <div class="section-title">
+                    <i class="fas fa-users"></i>
+                    Online Users
+                </div>
+                <div id="onlineUsersList">
+                    <!-- Online users will be populated here -->
+                </div>
+            </div>
+
+            <!-- My Chats (for 1-to-1) -->
+            <div class="users-section" id="myChatsSection">
+                <div class="section-title">
+                    <i class="fas fa-comments"></i>
+                    My Chats
+                </div>
+                <div id="myChatsList">
+                    <!-- Existing chats will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Random Chat Section -->
+        <div class="random-chat-section">
+            <button class="btn-random" id="randomChatBtn">
+                <i class="fas fa-random"></i> Join Random Chat
             </button>
         </div>
     </div>
 
-    <div class="chat-messages" id="messagesContainer">
-        <div class="text-center text-muted mt-5">
-            <i class="fas fa-comments fa-2x mb-3"></i>
-            <p>Welcome to SecureChat! Start a conversation.</p>
+    <!-- Chat Area -->
+    <div class="chat-area">
+        <div class="chat-header">
+            <div class="chat-info">
+                <h3 id="chatTitle">Public Chat Room</h3>
+                <p id="chatDescription">Chat with everyone in the public room</p>
+            </div>
         </div>
-    </div>
 
-    <div class="chat-input-container">
-        <div class="input-group">
-            <textarea id="messageInput" class="message-input" placeholder="Type your message..." rows="1" disabled></textarea>
-            <button id="sendButton" class="send-button" disabled>
-                <i class="fas fa-paper-plane"></i>
-            </button>
+        <div class="chat-messages" id="messagesContainer">
+            <div class="welcome-screen">
+                <div class="welcome-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Welcome to SecureChat!</h3>
+                <p>Select a chat mode from the sidebar to start chatting.</p>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <div class="input-group">
+                <textarea id="messageInput" class="message-input" placeholder="Type your message..." rows="1" disabled></textarea>
+                <button id="sendButton" class="send-button" disabled>
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -371,18 +732,57 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
 
 <script>
+        // Global variables
         let stompClient = null;
         let currentToken = null;
         let currentUsername = null;
+        let currentRoomId = null;
+        let currentChatMode = 'public';
         let isConnected = false;
 
         // DOM Elements
         const authScreen = document.getElementById('authScreen');
-        const chatScreen = document.getElementById('chatScreen');
+        const chatApp = document.getElementById('chatApp');
         const loginForm = document.getElementById('loginForm');
         const registerForm = document.getElementById('registerForm');
         const alertBox = document.getElementById('alertBox');
-        const currentUserSpan = document.getElementById('currentUser');
+        const userAvatar = document.getElementById('userAvatar');
+        const sidebarUsername = document.getElementById('sidebarUsername');
+        const messagesContainer = document.getElementById('messagesContainer');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const onlineUsersList = document.getElementById('onlineUsersList');
+        const myChatsList = document.getElementById('myChatsList');
+        const randomChatBtn = document.getElementById('randomChatBtn');
+        const chatTitle = document.getElementById('chatTitle');
+        const chatDescription = document.getElementById('chatDescription');
+        const statusToast = document.getElementById('statusToast');
+        const toastMessage = document.getElementById('toastMessage');
+
+        // Show toast notification
+        function showToast(message, type = 'info', duration = 3000) {
+            toastMessage.textContent = message;
+            statusToast.className = `status-toast toast-${type}`;
+            statusToast.style.display = 'flex';
+
+            setTimeout(() => {
+                statusToast.style.display = 'none';
+            }, duration);
+        }
+
+        // Show alert in auth form
+        function showAlert(message, type = 'error') {
+            alertBox.innerHTML = `
+                <div class="alert alert-${type}">
+                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'}"></i>
+                    ${message}
+                </div>
+            `;
+        }
+
+        function clearAlert() {
+            alertBox.innerHTML = '';
+        }
 
         // Toggle between login and register forms
         document.getElementById('switchLink').addEventListener('click', toggleAuthForms);
@@ -409,19 +809,6 @@
             }
 
             clearAlert();
-        }
-
-        function showAlert(message, type = 'error') {
-            alertBox.innerHTML = `
-                <div class="alert alert-${type}">
-                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'}"></i>
-                    ${message}
-                </div>
-            `;
-        }
-
-        function clearAlert() {
-            alertBox.innerHTML = '';
         }
 
         // Password strength indicator
@@ -475,19 +862,15 @@
                 if (data.status === 'success') {
                     currentToken = data.token;
                     currentUsername = data.username;
-                    currentUserSpan.textContent = currentUsername;
 
-                    // Switch to chat screen
-                    authScreen.style.display = 'none';
-                    chatScreen.style.display = 'flex';
-
-                    // Connect to WebSocket
-                    connectWebSocket();
+                    // Initialize chat
+                    initializeChat();
                 } else {
                     showAlert(data.error || 'Login failed');
                 }
             } catch (error) {
                 showAlert('Network error. Please try again.');
+                console.error('Login error:', error);
             } finally {
                 // Reset button
                 loginButton.disabled = false;
@@ -549,6 +932,7 @@
                 }
             } catch (error) {
                 showAlert('Network error. Please try again.');
+                console.error('Registration error:', error);
             } finally {
                 // Reset button
                 registerButton.disabled = false;
@@ -557,6 +941,29 @@
             }
         });
 
+        // Initialize chat after login
+        function initializeChat() {
+            // Update UI
+            userAvatar.textContent = currentUsername.charAt(0).toUpperCase();
+            sidebarUsername.textContent = currentUsername;
+
+            // Switch to chat app
+            authScreen.style.display = 'none';
+            chatApp.style.display = 'flex';
+
+            // Connect to WebSocket
+            connectWebSocket();
+
+            // Load online users
+            loadOnlineUsers();
+
+            // Load user's existing chats
+            loadMyChats();
+
+            showToast('Welcome to SecureChat!', 'success');
+        }
+
+        // Connect to WebSocket
         function connectWebSocket() {
             try {
                 const socket = new SockJS('/ws');
@@ -567,58 +974,65 @@
                 stompClient.connect({},
                     (frame) => {
                         isConnected = true;
-                        setupChat();
+                        showToast('Connected to chat server', 'success');
+                        setupChatSubscriptions();
+                        enableChatInput();
+
+                        // Join public chat
+                        const joinMessage = {
+                            sender: currentUsername,
+                            content: `${currentUsername} joined the chat`,
+                            type: 'JOIN',
+                            timestamp: new Date().toISOString()
+                        };
+                        stompClient.send("/app/chat.addUser", {}, JSON.stringify(joinMessage));
                     },
                     (error) => {
                         console.error('WebSocket connection failed:', error);
-                        showAlert('Failed to connect to chat');
+                        showToast('Failed to connect to chat server', 'error');
                     }
                 );
 
             } catch (error) {
                 console.error('Error creating WebSocket:', error);
-                showAlert('Connection error occurred');
+                showToast('Connection error occurred', 'error');
             }
         }
 
-        function setupChat() {
-            const messageInput = document.getElementById('messageInput');
-            const sendButton = document.getElementById('sendButton');
-
-            // Enable message input
-            messageInput.disabled = false;
-            sendButton.disabled = false;
-
-            // Subscribe to public messages
+        // Setup chat subscriptions based on mode
+        function setupChatSubscriptions() {
+            // Public chat subscription
             stompClient.subscribe('/topic/public', (message) => {
                 const chatMessage = JSON.parse(message.body);
                 displayMessage(chatMessage);
             });
+        }
 
-            // Send join notification
-            stompClient.send("/app/chat.addUser", {},
-                JSON.stringify({
-                    sender: currentUsername,
-                    type: 'JOIN',
-                    content: `${currentUsername} joined the chat`
-                })
-            );
-
-            // Focus on message input
+        // Enable chat input
+        function enableChatInput() {
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            messageInput.placeholder = "Type your message...";
             messageInput.focus();
         }
 
+        // Display message in chat
         function displayMessage(chatMessage) {
-            const messagesContainer = document.getElementById('messagesContainer');
+            // Remove welcome screen if it exists
+            const welcomeScreen = messagesContainer.querySelector('.welcome-screen');
+            if (welcomeScreen) {
+                welcomeScreen.remove();
+            }
+
             const messageElement = document.createElement('div');
 
             if (chatMessage.type === 'JOIN' || chatMessage.type === 'LEAVE') {
-                messageElement.className = 'text-center text-muted mb-2';
+                messageElement.className = 'system-message';
                 messageElement.innerHTML = `
-                    <small>
+                    <div class="system-bubble">
                         <i class="fas fa-${chatMessage.type === 'JOIN' ? 'user-plus' : 'user-minus'}"></i>
                         ${chatMessage.content}
-                    </small>
+                    </div>
                 `;
             } else {
                 const isOwnMessage = chatMessage.sender === currentUsername;
@@ -626,8 +1040,8 @@
                 messageElement.innerHTML = `
                     <div class="message-bubble">
                         ${!isOwnMessage ? `<div class="message-sender">${chatMessage.sender}</div>` : ''}
-                        <div class="message-content">${chatMessage.content}</div>
-                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                        <div class="message-content">${formatMessage(chatMessage.content)}</div>
+                        <div class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
                     </div>
                 `;
             }
@@ -636,93 +1050,419 @@
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         }
 
+        // Format message with emojis
+        function formatMessage(content) {
+            return content
+                .replace(/:\)/g, '😊')
+                .replace(/:\(/g, '😢')
+                .replace(/:D/g, '😄')
+                .replace(/;\)/g, '😉')
+                .replace(/<3/g, '❤️');
+        }
+
+        // Send message
         function sendMessage() {
-            const messageInput = document.getElementById('messageInput');
             const content = messageInput.value.trim();
 
-            if (content && stompClient && isConnected) {
-                const chatMessage = {
-                    sender: currentUsername,
-                    content: content,
-                    type: 'CHAT'
-                };
+            if (!content || !stompClient || !isConnected) {
+                return;
+            }
 
-                stompClient.send("/app/chat.sendMessage", {}, JSON.stringify(chatMessage));
-                messageInput.value = '';
+            const chatMessage = {
+                sender: currentUsername,
+                content: content,
+                type: 'CHAT',
+                timestamp: new Date().toISOString()
+            };
+
+            // Send based on current chat mode
+            switch (currentChatMode) {
+                case 'public':
+                    stompClient.send("/app/chat.sendMessage", {}, JSON.stringify(chatMessage));
+                    break;
+                case 'private':
+                    if (currentRoomId) {
+                        stompClient.send("/app/chat.private." + currentRoomId, {}, JSON.stringify(chatMessage));
+                    } else {
+                        showToast('Please select a user to chat with', 'error');
+                        return;
+                    }
+                    break;
+                case 'random':
+                    if (currentRoomId) {
+                        stompClient.send("/app/chat.random." + currentRoomId, {}, JSON.stringify(chatMessage));
+                    } else {
+                        showToast('Please join a random chat first', 'error');
+                        return;
+                    }
+                    break;
+            }
+
+            messageInput.value = '';
+            resetMessageInputHeight();
+        }
+
+        // Load online users for 1-to-1 chat
+        // Load online users for 1-to-1 chat
+async function loadOnlineUsers() {
+    try {
+        const response = await fetch(`/api/chat/online-users?currentUser=${currentUsername}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const users = await response.json();
+
+        onlineUsersList.innerHTML = '';
+        if (users.length === 0) {
+            onlineUsersList.innerHTML = '<div style="color: #64748b; font-style: italic; text-align: center; padding: 1rem;">No other users online</div>';
+        } else {
+            users.forEach(user => {
+                const userElement = createUserElement(user, 'online');
+                onlineUsersList.appendChild(userElement);
+            });
+        }
+    } catch (error) {
+        console.error('Error loading online users:', error);
+        onlineUsersList.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 1rem;">Error loading users</div>';
+    }
+}
+
+// Load user's existing chats
+async function loadMyChats() {
+    try {
+        const response = await fetch(`/api/chat/my-rooms?username=${currentUsername}`);
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+
+        const partners = await response.json();
+
+        myChatsList.innerHTML = '';
+        if (partners.length === 0) {
+            myChatsList.innerHTML = '<div style="color: #64748b; font-style: italic; text-align: center; padding: 1rem;">No previous chats</div>';
+        } else {
+            partners.forEach(partner => {
+                const chatElement = createUserElement(partner, 'existing');
+                myChatsList.appendChild(chatElement);
+            });
+        }
+    } catch (error) {
+        console.error('Error loading my chats:', error);
+        myChatsList.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 1rem;">Error loading chats</div>';
+    }
+}
+        // Create user element for sidebar
+        function createUserElement(username, type) {
+            const element = document.createElement('div');
+            element.className = 'user-item';
+            element.innerHTML = `
+                <div class="user-avatar-small">${username.charAt(0).toUpperCase()}</div>
+                <div style="flex: 1;">
+                    <div style="font-weight: 500;">${username}</div>
+                    <div style="font-size: 0.8rem; color: #64748b;">
+                        ${type === 'online' ? 'Online' : 'Previous chat'}
+                    </div>
+                </div>
+                ${type === 'online' ? '<div class="user-status"></div>' : ''}
+            `;
+
+            element.addEventListener('click', () => {
+                startPrivateChat(username);
+            });
+
+            return element;
+        }
+
+        // Start private chat with user
+        async function startPrivateChat(targetUser) {
+            try {
+                const response = await fetch('/api/chat/one-to-one', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user1: currentUsername,
+                        user2: targetUser
+                    })
+                });
+
+                const roomData = await response.json();
+
+                // Switch to private chat mode
+                switchToChatMode('private', roomData.roomId, `Private chat with ${targetUser}`);
+
+                // Subscribe to private room
+                stompClient.subscribe('/topic/private.' + roomData.roomId, (message) => {
+                    const chatMessage = JSON.parse(message.body);
+                    displayMessage(chatMessage);
+                });
+
+                // Load chat history
+                loadChatHistory(roomData.roomId);
+
+                showToast(`Started private chat with ${targetUser}`, 'success');
+
+            } catch (error) {
+                console.error('Error starting private chat:', error);
+                showToast('Failed to start private chat', 'error');
             }
         }
 
-        // Send message event listeners
-        document.getElementById('sendButton').addEventListener('click', sendMessage);
-        document.getElementById('messageInput').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
+        // Join random chat
+        async function joinRandomChat() {
+            try {
+                const response = await fetch('/api/chat/random/join', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: currentUsername
+                    })
+                });
+
+                const roomData = await response.json();
+
+                // Switch to random chat mode
+                switchToChatMode('random', roomData.roomId, 'Random Chat Room');
+
+                // Update random button
+                randomChatBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Leave Random Chat';
+                randomChatBtn.classList.add('leaving');
+
+                // Subscribe to random room
+                stompClient.subscribe('/topic/random.' + roomData.roomId, (message) => {
+                    const chatMessage = JSON.parse(message.body);
+                    displayMessage(chatMessage);
+                });
+
+                // Send join message
+                const joinMessage = {
+                    sender: currentUsername,
+                    content: `${currentUsername} joined the random chat`,
+                    type: 'JOIN',
+                    timestamp: new Date().toISOString()
+                };
+                stompClient.send("/app/chat.random." + roomData.roomId, {}, JSON.stringify(joinMessage));
+
+                showToast('Joined random chat!', 'success');
+
+            } catch (error) {
+                console.error('Error joining random chat:', error);
+                showToast('Failed to join random chat', 'error');
             }
+        }
+
+        // Leave random chat
+        async function leaveRandomChat() {
+            if (!currentRoomId) return;
+
+            try {
+                await fetch('/api/chat/random/leave', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        username: currentUsername,
+                        roomId: currentRoomId
+                    })
+                });
+
+                // Send leave message
+                const leaveMessage = {
+                    sender: currentUsername,
+                    content: `${currentUsername} left the random chat`,
+                    type: 'LEAVE',
+                    timestamp: new Date().toISOString()
+                };
+                stompClient.send("/app/chat.random." + currentRoomId, {}, JSON.stringify(leaveMessage));
+
+                // Switch back to public chat
+                switchToChatMode('public', null, 'Public Chat Room');
+
+                // Update random button
+                randomChatBtn.innerHTML = '<i class="fas fa-random"></i> Join Random Chat';
+                randomChatBtn.classList.remove('leaving');
+
+                showToast('Left random chat', 'info');
+
+            } catch (error) {
+                console.error('Error leaving random chat:', error);
+                showToast('Failed to leave random chat', 'error');
+            }
+        }
+
+        // Switch chat mode
+        function switchToChatMode(mode, roomId = null, title = 'Public Chat Room') {
+            currentChatMode = mode;
+            currentRoomId = roomId;
+
+            // Update mode buttons
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.mode === mode) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update chat info
+            chatTitle.textContent = title;
+
+            let description = '';
+            switch (mode) {
+                case 'public':
+                    description = 'Chat with everyone in the public room';
+                    break;
+                case 'private':
+                    description = 'Private one-to-one conversation';
+                    break;
+                case 'random':
+                    description = 'Chat with random people';
+                    break;
+            }
+            chatDescription.textContent = description;
+
+            // Clear messages and show welcome
+            messagesContainer.innerHTML = `
+                <div class="welcome-screen">
+                    <div class="welcome-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>${title}</h3>
+                    <p>${description}</p>
+                </div>
+            `;
+
+            // Load chat history if available
+            if (roomId && mode !== 'public') {
+                loadChatHistory(roomId);
+            }
+        }
+
+        // Load chat history
+        async function loadChatHistory(roomId) {
+            try {
+                const response = await fetch(`/api/chat/history/${roomId}`);
+                const messages = await response.json();
+
+                // Clear welcome screen
+                const welcomeScreen = messagesContainer.querySelector('.welcome-screen');
+                if (welcomeScreen) {
+                    welcomeScreen.remove();
+                }
+
+                // Display history
+                messages.forEach(message => {
+                    const chatMessage = {
+                        sender: message.sender,
+                        content: message.content,
+                        type: message.type?.toString() || 'CHAT',
+                        timestamp: message.timestamp
+                    };
+                    displayMessage(chatMessage);
+                });
+            } catch (error) {
+                console.error('Error loading chat history:', error);
+            }
+        }
+
+        // Reset message input height
+        function resetMessageInputHeight() {
+            messageInput.style.height = 'auto';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mode selector
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const mode = this.dataset.mode;
+                    switchToChatMode(mode);
+                });
+            });
+
+            // Random chat button
+            randomChatBtn.addEventListener('click', function() {
+                if (currentChatMode === 'random') {
+                    leaveRandomChat();
+                } else {
+                    joinRandomChat();
+                }
+            });
+
+            // Send message
+            sendButton.addEventListener('click', sendMessage);
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Auto-resize textarea
+            messageInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+            // Focus on username input initially
+            document.getElementById('loginUsername').focus();
         });
 
+        // Logout function (if needed)
         function logout() {
             if (stompClient && isConnected) {
-                stompClient.send("/app/chat.sendMessage", {},
-                    JSON.stringify({
-                        sender: currentUsername,
-                        type: 'LEAVE',
-                        content: `${currentUsername} left the chat`
-                    })
-                );
+                if (currentChatMode === 'random' && currentRoomId) {
+                    // Leave random chat if in one
+                    leaveRandomChat();
+                }
+
+                // Send leave message to public chat
+                const leaveMessage = {
+                    sender: currentUsername,
+                    content: `${currentUsername} left the chat`,
+                    type: 'LEAVE',
+                    timestamp: new Date().toISOString()
+                };
+                stompClient.send("/app/chat.sendMessage", {}, JSON.stringify(leaveMessage));
+
                 stompClient.disconnect();
             }
 
             // Clear data
             currentToken = null;
             currentUsername = null;
+            currentRoomId = null;
             isConnected = false;
 
             // Switch to auth screen
-            chatScreen.style.display = 'none';
+            chatApp.style.display = 'none';
             authScreen.style.display = 'block';
 
             // Clear forms
             loginForm.reset();
             registerForm.reset();
-            document.getElementById('messagesContainer').innerHTML = `
-                <div class="text-center text-muted mt-5">
-                    <i class="fas fa-comments fa-2x mb-3"></i>
-                    <p>Welcome to SecureChat! Start a conversation.</p>
-                </div>
-            `;
+
+            showToast('Logged out successfully', 'info');
         }
 
-        // Check if user is already logged in (from localStorage)
-        window.addEventListener('load', () => {
-            const savedToken = localStorage.getItem('chatToken');
-            const savedUsername = localStorage.getItem('chatUsername');
-
-            if (savedToken && savedUsername) {
-                // Validate token
-                fetch('/api/auth/validate', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({ token: savedToken })
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.valid) {
-                        currentToken = savedToken;
-                        currentUsername = savedUsername;
-                        currentUserSpan.textContent = currentUsername;
-                        authScreen.style.display = 'none';
-                        chatScreen.style.display = 'flex';
-                        connectWebSocket();
-                    } else {
-                        localStorage.removeItem('chatToken');
-                        localStorage.removeItem('chatUsername');
-                    }
-                });
+        // Add logout button to header (optional)
+        setTimeout(() => {
+            const chatHeader = document.querySelector('.chat-header');
+            if (chatHeader && !document.getElementById('logoutBtn')) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.id = 'logoutBtn';
+                logoutBtn.className = 'btn btn-sm btn-outline-danger';
+                logoutBtn.innerHTML = '<i class="fas fa-sign-out-alt"></i> Logout';
+                logoutBtn.onclick = logout;
+                chatHeader.appendChild(logoutBtn);
             }
-        });
+        }, 1000);
     </script>
 </body>
 </html>
